@@ -194,32 +194,7 @@ kéo file `.ipa`, nhập Apple ID, Start. Sau đó vào Cài đặt → Cài đ�
 > nhưng bấm quét NFC sẽ báo lỗi. Muốn quét thẻ phải dùng bản **IPA có ký** với tài khoản
 > Developer trả phí.
 
-### Cách B — GitHub Actions
-
-Đã kèm `.github/workflows/build-ipa.yml` (chưa ký) và `build-ipa-signed.yml` (có ký).
-
-Repo → **Actions** → **Build IPA (unsigned)** → **Run workflow** → tải artifact
-`TheThangMay-unsigned-ipa`.
-
-Bản có ký cần 6 secret trong **Settings → Secrets and variables → Actions**:
-
-| Secret | Nội dung |
-|---|---|
-| `BUILD_CERTIFICATE_BASE64` | file `.p12` (certificate Development), base64 |
-| `P12_PASSWORD` | mật khẩu `.p12` |
-| `PROVISIONING_PROFILE_BASE64` | file `.mobileprovision`, base64 |
-| `PROVISIONING_PROFILE_NAME` | tên profile trong Apple Developer |
-| `APPLE_TEAM_ID` | Team ID 10 ký tự |
-| `KEYCHAIN_PASSWORD` | mật khẩu tạm bất kỳ |
-
-Tạo base64 trên Windows:
-
-```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("cert.p12")) | Set-Clipboard
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("profile.mobileprovision")) | Set-Clipboard
-```
-
-### Cách C — Có Mac
+### Cách B — Có Mac
 
 ```bash
 chmod +x scripts/build-ipa.sh
@@ -237,22 +212,7 @@ Bạn đang dùng Windows nên cần một trong các cách sau để build:
 
 1. **Mượn Mac** 10 phút: mở Xcode, chọn Team, Run (đơn giản nhất).
 2. **Mac thuê theo giờ** (MacStadium, MacinCloud…) — cài Xcode từ App Store.
-3. **GitHub Actions** (miễn phí cho repo public): runner `macos-15`, bước build:
-
-```yaml
-name: build
-on: [push, workflow_dispatch]
-jobs:
-  ios:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - run: xcodebuild -project TheThangMay/TheThangMay.xcodeproj \
-               -scheme TheThangMay -sdk iphoneos \
-               -configuration Debug CODE_SIGNING_ALLOWED=NO build
-```
-
-4. **Codemagic / Bitrise** — có gói miễn phí, build ra file .ipa để cài qua TestFlight.
+3. **Codemagic / Bitrise** — có gói miễn phí, build ra file .ipa để cài qua TestFlight.
 
 Nếu `TheThangMay.xcodeproj` báo lỗi khi mở, chạy `xcodegen generate` trong thư mục
 `TheThangMay/` (đã kèm `project.yml`) để tạo lại project.
