@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 # Build file .ipa trên máy Mac. Chạy: ./scripts/build-ipa.sh
 # Kết quả: dist/TheThangMay-unsigned.ipa (hoặc .ipa có ký nếu đã cấu hình signing)
 set -euo pipefail

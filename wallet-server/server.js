@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 /**
  * Máy chủ ký pass Apple Wallet cho app "Thẻ Thang Máy".
  *
