@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import SwiftUI
 
 /// Bottom sheet: quét thẻ, hiển thị chẩn đoán và cho lưu vào ví.

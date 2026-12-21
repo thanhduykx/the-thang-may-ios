@@ -1,3 +1,4 @@
+# Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 # Chạy workflow build IPA trên GitHub Actions, chờ xong rồi tải .ipa về máy.
 # Dùng:  pwsh -File scripts\get-ipa.ps1
 param(
