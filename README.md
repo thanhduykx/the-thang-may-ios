@@ -228,3 +228,11 @@ Nếu `TheThangMay.xcodeproj` báo lỗi khi mở, chạy `xcodegen generate` tr
   vào Info.plist với AID của toà nhà.
 - Muốn đọc FeliCa: thêm `com.apple.developer.nfc.readersession.felica.systemcodes` và
   bật `.iso18092` trong `NFCScanner.start()`.
+
+
+<!-- thanhduykx-authorship -->
+## Authorship & Copyright
+
+**Thanh Duy-Steve Author** · [@thanhduykx](https://github.com/thanhduykx)
+
+Attribution and copyright information for original contributions is available in [AUTHORSHIP.md](AUTHORSHIP.md).
